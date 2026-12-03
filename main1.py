@@ -56,3 +56,24 @@ def lancer_application():
 
 if __name__ == "__main__":
     lancer_application()
+
+
+def supprimer_tache(taches):
+    if not taches:
+        print("Aucune tâche à supprimer.")
+        return
+    afficher_taches(taches)
+    try:
+        numero = int(input("Numéro de la tâche à supprimer : "))
+        if numero < 1 or numero > len(taches):
+            print("Numéro inexistant.")
+            return
+        tache = taches[numero - 1]
+        confirmation = input(f"Supprimer '{tache['titre']}' ? (o/n) : ").lower()
+        if confirmation == "o":
+            taches.pop(numero - 1)
+            print("Tâche supprimée.")
+        else:
+            print("Suppression annulée.")
+    except ValueError:
+        print("Veuillez entrer un numéro valide.")
